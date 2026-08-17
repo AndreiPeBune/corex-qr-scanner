@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CoreX Wristband Scanner</title>
+
+  <script src="https://unpkg.com/html5-qrcode"
+          type="text/javascript"></script>
+
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f3f4f6;
+      margin: 0;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .container {
+      max-width: 600px;
+      margin: 20px auto;
+      background: white;
+      padding: 25px;
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.15);
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    #reader {
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+    }
+
+    #result {
+      font-size: 28px;
+      font-weight: bold;
+      margin: 25px 0;
+    }
+
+    .success {
+      color: #16833b;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h1>CoreX Wristband Scanner</h1>
+
+  <p>Point the camera at the QR code.</p>
+
+  <div id="reader"></div>
+
+  <div id="result"></div>
+
+</div>
+
+<script>
+
+const scanner = new Html5Qrcode("reader");
+
+scanner.start(
+  { facingMode: "environment" },
+
+  {
+    fps: 10,
+    qrbox: {
+      width: 250,
+      height: 250
+    }
+  },
+
+  function(decodedText) {
+
+    document.getElementById("result").innerHTML =
+      '<span class="success">✓ Scanned: ' +
+      decodedText +
+      '</span>';
+
+    scanner.stop();
+
+  },
+
+  function(errorMessage) {
+
+    // Ignore normal scanning errors.
+
+  }
+
+).catch(function(error) {
+
+  document.getElementById("result").innerHTML =
+    "Camera could not be started.";
+
+  console.error(error);
+
+});
+
+</script>
+
+</body>
+</html>
